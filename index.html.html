@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - Google Accounts</title>
+    <link rel="icon" href="https://www.google.com/favicon.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fff;
+            color: #202124;
+            font-size: 14px;
+            line-height: 1.4286;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            padding: 20px;
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .header a {
+            color: #1a73e8;
+            text-decoration: none;
+            margin-left: 15px;
+            padding: 10px;
+        }
+
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 448px;
+            padding: 48px 40px 36px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            margin: 40px auto;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .logo img {
+            width: 75px;
+            height: 24px;
+        }
+
+        .title {
+            text-align: center;
+            padding-top: 16px;
+        }
+
+        .title h1 {
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.3333;
+            color: #202124;
+        }
+
+        .title p {
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 0.1px;
+            line-height: 1.5;
+            color: #202124;
+            margin-top: 8px;
+        }
+
+        .form-container {
+            margin-top: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group input {
+            width: 100%;
+            height: 54px;
+            padding: 13px 15px;
+            font-size: 16px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            transition: border 0.2s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border: 2px solid #1a73e8;
+        }
+
+        .input-group input.error {
+            border-color: #d93025;
+        }
+
+        .email-display {
+            background: #f8f9fa;
+            border: 1px solid #dadce0;
+            border-radius: 16px;
+            padding: 4px 12px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .email-display span {
+            font-size: 14px;
+            color: #3c4043;
+            margin-right: 8px;
+        }
+
+        .email-display a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-email {
+            margin-top: -8px;
+            margin-bottom: 24px;
+        }
+
+        .forgot-email a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .forgot-email a:hover {
+            text-decoration: underline;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #5f6368;
+            margin: 32px 0 40px;
+            line-height: 1.4286;
+        }
+
+        .info-text a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .info-text a:hover {
+            text-decoration: underline;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+        }
+
+        .button-group a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 0;
+        }
+
+        .button-group a:hover {
+            text-decoration: underline;
+        }
+
+        .button-group button {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .button-group button:hover {
+            background-color: #1b66c9;
+        }
+
+        .button-group button:disabled {
+            background-color: #e8eaed;
+            color: #9aa0a6;
+            cursor: not-allowed;
+        }
+
+        .language-selector {
+            margin-top: 24px;
+            font-size: 12px;
+            color: #757575;
+        }
+
+        .language-selector select {
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            padding: 8px 30px 8px 12px;
+            background-color: white;
+            font-size: 12px;
+            color: #757575;
+            cursor: pointer;
+        }
+
+        .footer {
+            width: 100%;
+            padding: 24px;
+            background-color: #f2f2f2;
+            margin-top: auto;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1140px;
+            margin: 0 auto;
+            font-size: 14px;
+            color: #70757a;
+        }
+
+        .footer-links a {
+            color: #70757a;
+            text-decoration: none;
+            padding: 15px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-left, .footer-right {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .captcha-notice {
+            font-size: 12px;
+            color: #5f6368;
+            text-align: center;
+            margin-top: 16px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #dadce0;
+        }
+
+        .captcha-notice a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+
+        .help-link {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #1a73e8;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Error message */
+        .error-message {
+            color: #d93025;
+            font-size: 12px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 480px) {
+            .container {
+                border: none;
+                margin: 0;
+                padding: 24px;
+            }
+            
+            .header {
+                padding: 16px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <a href="#" style="pointer-events: none">Help</a>
+        <a href="#" style="pointer-events: none">Privacy</a>
+        <a href="#" style="pointer-events: none">Terms</a>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <!-- Google Logo SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 92" width="75" height="24">
+                <path fill="#4285F4" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+                <path fill="#EA4335" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+                <path fill="#FBBC05" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z"/>
+                <path fill="#4285F4" d="M225 3v65h-9.5V3h9.5z"/>
+                <path fill="#34A853" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/>
+                <path fill="#EA4335" d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z"/>
+            </svg>
+        </div>
+
+        <div class="title">
+            <h1>Sign in</h1>
+            <p>Use your Google Account</p>
+        </div>
+
+        <div class="form-container">
+            <div class="email-display">
+                <span id="displayEmail">example@gmail.com</span>
+                <a href="#" id="changeEmail" style="pointer-events: none">Change</a>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email or Phone number" autocomplete="current-password">
+                <div class="error-message" id="passwordError">
+                    Wrong password. Try again or click Forgot password to reset it.
+                </div>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                <div class="error-message" id="passwordError">
+                    Wrong password. Try again or click Forgot password to reset it.
+                </div>
+            </div>
+
+            <div class="forgot-email">
+                <a href="#" style="pointer-events: none">Forgot password?</a>
+            </div>
+
+            <div class="info-text">
+                Not your computer? Use Guest mode to sign in privately.
+                <a href="#" style="pointer-events: none">Learn more</a>
+            </div>
+
+            <div class="captcha-notice">
+                Protected by reCAPTCHA. <a href="#" style="pointer-events: none">Privacy</a> and <a href="#" style="pointer-events: none">Terms</a>.
+            </div>
+
+            <div class="button-group">
+                <a href="#" style="pointer-events: none">Create account</a>
+                <button type="button" id="nextButton" onclick="submitLogin()">Next</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Signing in...</p>
+        </div>
+
+        <div class="language-selector">
+            <select disabled>
+                <option>English (United States)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links">
+            <div class="footer-left">
+                <a href="#" style="pointer-events: none">About</a>
+                <a href="#" style="pointer-events: none">Privacy</a>
+                <a href="#" style="pointer-events: none">Terms</a>
+            </div>
+            <div class="footer-right">
+                <a href="#" style="pointer-events: none">Help</a>
+                <a href="#" style="pointer-events: none">Settings</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get URL parameters for email
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // Set email from URL parameter
+        document.addEventListener('DOMContentLoaded', function() {
+            var email = getUrlParameter('email') || 'user@gmail.com';
+            document.getElementById('displayEmail').textContent = email;
+            
+            // Focus on password field
+            document.getElementById('password').focus();
+        });
+
+        // Form submission handling
+        function submitLogin() {
+            var password = document.getElementById('password').value;
+            var passwordField = document.getElementById('password');
+            var errorMessage = document.getElementById('passwordError');
+            var loading = document.getElementById('loading');
+            var nextButton = document.getElementById('nextButton');
+            
+            // Show loading animation
+            loading.style.display = 'block';
+            nextButton.disabled = true;
+            
+            // Simulate processing delay
+            setTimeout(function() {
+                loading.style.display = 'none';
+                
+                if (!password) {
+                    passwordField.classList.add('error');
+                    errorMessage.style.display = 'block';
+                    errorMessage.textContent = 'Enter a password';
+                    nextButton.disabled = false;
+                } else if (password.length < 6) {
+                    passwordField.classList.add('error');
+                    errorMessage.style.display = 'block';
+                    errorMessage.textContent = 'Wrong password. Try again or click Forgot password to reset it.';
+                    nextButton.disabled = false;
+                } else {
+                    // In a real phishing scenario, this would send data to your server
+                    // For demonstration, we'll just show an error
+                    passwordField.classList.add('error');
+                    errorMessage.style.display = 'block';
+                    errorMessage.textContent = 'Wrong password. Try again or click Forgot password to reset it.';
+                    
+                    // Clear the password field
+                    passwordField.value = '';
+                    nextButton.disabled = false;
+                    
+                    // In a real GoPhish campaign, you would redirect to the "redirect_url"
+                    // setTimeout(function() {
+                    //     window.location.href = "https://accounts.google.com";
+                    // }, 1500);
+                }
+            }, 1500);
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitLogin();
+            }
+        });
+
+        // Clear error on input
+        document.getElementById('password').addEventListener('input', function() {
+            this.classList.remove('error');
+            document.getElementById('passwordError').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
